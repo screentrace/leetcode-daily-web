@@ -96,7 +96,8 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--text-primary);
 }
 
-.nav-brand svg { width: 32px; height: 32px; }
+.nav-brand svg,
+.nav-brand img { width: 32px; height: 32px; border-radius: 8px; }
 
 .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
 .nav-links a { color: var(--text-secondary); font-size: 0.95rem; font-weight: 500; }

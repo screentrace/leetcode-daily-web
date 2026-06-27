@@ -20,6 +20,11 @@ PHOTO_CREDIT = (
     'Photo by <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>'
 )
 
+FAVICON = """  <link rel="icon" href="/logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="/logo.png">"""
+
+LOGO = """        <img src="/logo.png" alt="" width="32" height="32" aria-hidden="true">"""
+
 NAV = """      <ul class="nav-links">
         <li><a href="/#features">Features</a></li>
         <li><a href="/blog/">Blog</a></li>
@@ -30,11 +35,7 @@ NAV = """      <ul class="nav-links">
 HEADER = """  <header class="site-header" role="banner">
     <nav class="nav container" aria-label="Main navigation">
       <a href="/" class="nav-brand" aria-label="LeetCode Daily home">
-        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect width="32" height="32" rx="8" fill="url(#logo-grad)"/>
-          <path d="M9 16l4 4 10-10" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <defs><linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#9B6DFF"/><stop offset="1" stop-color="#6366F1"/></linearGradient></defs>
-        </svg>
+{LOGO}
         LeetCode Daily
       </a>
       <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" onclick="document.querySelector('.nav-links').classList.toggle('active'); this.setAttribute('aria-expanded', this.getAttribute('aria-expanded') === 'false' ? 'true' : 'false')">
@@ -1401,6 +1402,7 @@ def article_html(article: dict, titles: dict[str, str]) -> str:
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{FAVICON}
   <title>{article["title"]} - LeetCode Daily Blog</title>
   <meta name="description" content="{article["description"]}">
   <meta name="robots" content="index, follow">
@@ -1436,7 +1438,7 @@ def article_html(article: dict, titles: dict[str, str]) -> str:
 </head>
 <body>
 
-{HEADER.format(NAV=NAV)}
+{HEADER.format(NAV=NAV, LOGO=LOGO)}
 
   <main class="article-page">
     <div class="container">
@@ -1534,6 +1536,7 @@ def index_html(articles: list[dict]) -> str:
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{FAVICON}
   <title>Blog - LeetCode Daily</title>
   <meta name="description" content="Interview prep, campus placement guides for final-year students and freshers targeting Google, Amazon, Microsoft, daily coding habits, and DSA tutorials.">
   <meta name="keywords" content="campus placement, final year placement, fresher software engineer, Google off campus, Amazon placement, Microsoft campus, Big Tech interview, DSA preparation">
@@ -1560,7 +1563,7 @@ def index_html(articles: list[dict]) -> str:
 </head>
 <body>
 
-{HEADER.format(NAV=NAV)}
+{HEADER.format(NAV=NAV, LOGO=LOGO)}
 
   <main class="blog-index-page">
     <div class="container">
